@@ -1,59 +1,72 @@
-# Sécurité et Gestion des Secrets
+# Security Policy
 
-Ce projet est une application front-end (Vite + React + TypeScript). Même sans backend dans ce dépôt, nous appliquons des bonnes pratiques de sécurité.
+## Supported Versions
 
-## En-têtes de Sécurité (CSP, HSTS, etc.)
+| Version | Supported          |
+| ------- | ------------------ |
+| 1.x.x   | :white_check_mark: |
 
-Les en-têtes de sécurité doivent être fournis par la plateforme d’hébergement (Netlify/Vercel/CDN). À configurer au moment du déploiement :
+## Reporting a Vulnerability
+
+DO NOT open public issues for security vulnerabilities.
+
+Instead, please report security vulnerabilities to: [TON_EMAIL_SÉCURITÉ]
+
+Include:
+- Description of the vulnerability
+- Steps to reproduce
+- Potential impact
+- Suggested fix (if any)
+
+Response timeline:
+- Initial response: 48 hours
+- Status update: 7 days
+- Fix timeline: 30 days for CRITICAL, 90 days for others
+
+## Security Measures
+
+This project implements:
+- Automated dependency scanning (Dependabot)
+- npm audit in CI/CD
+- Secret scanning (Gitleaks)
+- Security headers (CSP, HSTS, X-Frame-Options)
+- No secrets in environment variables exposed to client
+
+## Environment Variables
+
+WARNING: Never put secrets in `VITE_*` variables as they are exposed in the client bundle.
+
+Safe for VITE_:
+- Public API URLs
+- Feature flags
+- Public analytics IDs
+
+Never in VITE_:
+- API keys/secrets
+- Database credentials
+- Private tokens
+- Encryption keys
+
+Use a backend/edge function for sensitive operations.
+
+## Recommended Security Headers
+
+Configure at your hosting provider (Netlify/Vercel/CDN):
 
 - Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 - X-Frame-Options: DENY
 - X-Content-Type-Options: nosniff
-- Referrer-Policy: no-referrer
-- Permissions-Policy: camera=(), geolocation=(), microphone=(), interest-cohort=()
+- Referrer-Policy: strict-origin-when-cross-origin
+- Permissions-Policy: camera=(), geolocation=(), microphone=()
 - Content-Security-Policy:
   ```
   default-src 'self';
   img-src 'self' https: data:;
-  style-src 'self' https://fonts.googleapis.com;
-  font-src 'self' https://fonts.gstatic.com;
-  script-src 'self';
-  connect-src 'self';
+  style-src 'self';
+  font-src 'self' data:;
+  script-src 'self' 'unsafe-inline' 'unsafe-eval';
+  connect-src 'self' https://api.example.com;
   frame-ancestors 'none';
+  base-uri 'self';
+  form-action 'self';
   ```
-
-Choisir Netlify (_headers) ou Vercel (vercel.json) et appliquer les en-têtes ci‑dessus.
-
-## Gestion des Secrets
-
-- Ne commitez jamais de secrets (.env, clés API sensibles, jetons) dans le dépôt.
-- N’utilisez jamais de clés “service role” ou à privilèges côté client (visible dans le bundle).
-- Si une intégration externe est nécessaire (ex: analytics), utilisez des clés publiques seulement.
-- Les variables d’environnement doivent être gérées par la plateforme (Netlify/Vercel) et exposées uniquement si elles sont non sensibles.
-
-## Intégrité des Assets Externes
-
-- Pas de styles inline dans index.html.
-- Fonts Google: autoriser via CSP (style-src et font-src). En alternative, auto‑héberger les fontes pour supprimer les dépendances externes.
-
-## Journalisation et Erreurs
-
-- Éviter les logs verbeux en production.
-- Ne pas exposer d’informations sensibles dans les erreurs.
-
-## Conformité (RGPD, Licences)
-
-- Si des cookies/analytics sont ajoutés, prévoir une bannière de consentement.
-- Conserver l’attribution de licences (MIT, crédits éventuels).
-
-## Surveillance des Vulnérabilités
-
-- Mettre en place un scan régulier des dépendances (npm audit/Snyk/OSS Index).
-- Ajouter un job CI de scanning de secrets (gitleaks/trufflehog) sur pushes/PR.
-
-## Signalement des Vulnérabilités
-
-Si vous découvrez une faille potentielle :
-- Ne l’exploitez pas.
-- Décrivez-la de façon responsable (étapes de reproduction, impact).
-- Contact: ouvrir une issue “Security” privée ou contacter l’équipe responsable du déploiement.

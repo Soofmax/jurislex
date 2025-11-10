@@ -1,35 +1,69 @@
-# Architecture
+# Architecture Overview
 
-## Vue d’ensemble
+## Tech Stack
 
-- Front-end SPA: Vite + React + TypeScript + TailwindCSS
-- Structure minimale:
-  - `index.html`: point d’entrée
-  - `src/main.tsx`: bootstrap React
-  - `src/App.tsx`: layout et sections
-  - `src/index.css`: Tailwind
+- Framework: React 18.3
+- Build Tool: Vite 5.4
+- Language: TypeScript
+- Styling: Tailwind CSS 3.4
+- Routing: React Router (recommended)
+- i18n: i18next (recommended)
+- Testing: Vitest + React Testing Library
+- Linting: ESLint 9.x + Prettier 3.x
 
-## Principes
+## Project Structure (recommended)
 
-- Composants fonctionnels, styles utilitaires (Tailwind).
-- Icônes: `lucide-react`.
-- Aucune logique backend dans ce dépôt.
+```
+src/
+├── components/       # Reusable UI components
+├── pages/            # Route-level components
+├── hooks/            # Custom React hooks
+├── utils/            # Helper functions & API client
+├── data/             # Static data & i18n translations
+├── assets/           # Images, fonts, static files
+└── App.tsx           # Root component
+```
 
-## Sécurité/Prod
+## Data Flow
 
-- En-têtes de sécurité gérés par l’hébergeur (Netlify/Vercel).
-- CSP stricte (voir SECURITY.md).
-- Pas de secrets côté client.
+1. User interaction → Component
+2. Component → Hook (business logic)
+3. Hook → API client (utils/api.ts)
+4. API response → State update
+5. State → Component re-render
 
-## Évolutions recommandées
+## Key Patterns
 
-- Ajout de tests (Vitest + RTL) et couverture en CI.
-- Abstraction client API si backend ajouté.
-- Découpage de composants si la complexité augmente.
-- Optimisation images (WebP/AVIF, `<picture>`).
+- Composition: small, focused components
+- Custom Hooks: business logic separation
+- Context API: dark mode, i18n
+- Error Boundaries: graceful error handling
+- Lazy Loading: code splitting on routes
 
-## Déploiement
+## Performance Strategies
 
-- Netlify: ajouter `_headers` avec les en‑têtes.
-- Vercel: ajouter `vercel.json` avec headers.
-- CDN: forcer HTTPS, HSTS, et CSP.
+- Vite for fast HMR
+- React.lazy() for route-based splitting
+- Optimized Tailwind (PurgeCSS)
+- Image lazy loading
+- Debounced search
+
+## Security Measures
+
+- CSP headers
+- No secrets in VITE_ variables
+- Sanitized error messages in production
+- Dependency scanning (Dependabot + npm audit)
+
+## Testing Strategy
+
+- Unit tests: utils, hooks, isolated components
+- Integration tests: user flows, API interactions
+- Coverage target: 80% statements, 70% branches
+
+## Deployment
+
+- Static build: `npm run build`
+- Output: `dist/`
+- Host: Netlify/Vercel/Cloudflare Pages
+- Headers: See `public/_headers`

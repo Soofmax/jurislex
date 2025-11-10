@@ -1,50 +1,54 @@
-# Contribuer
+# Contributing Guide
 
-Merci de votre intérêt pour ce projet. Voici les lignes directrices pour contribuer efficacement.
+## Development Setup
 
-## Prérequis
+1. Fork and clone
+2. Install dependencies: `npm install`
+3. Copy environment: `cp .env.example .env`
+4. Run dev server: `npm run dev`
 
-- Node.js LTS
-- npm
-- Git
+## Code Standards
 
-## Installation
+- Style: Prettier (runs on commit via Husky)
+- Linting: ESLint (must pass in CI)
+- Types: TypeScript strict mode
+- Tests: Required for new features (min 80% coverage)
 
-- Cloner le repo
-- Installer les dépendances: `npm install`
-- Démarrer le serveur de dev: `npm run dev`
-- Lancer la vérification TypeScript: `npm run typecheck`
-- Linter: `npm run lint`
+## Commit Convention
 
-## Bonnes pratiques
+We use Conventional Commits:
+- `feat:` new feature
+- `fix:` bug fix
+- `docs:` documentation only
+- `style:` formatting, missing semi-colons, etc.
+- `refactor:` code change that neither fixes a bug nor adds a feature
+- `test:` adding tests
+- `chore:` updating build tasks, package manager configs, etc.
 
-- Respecter TypeScript strict et les conventions de code existantes.
-- Écrire des composants simples et testables.
-- Éviter l’introduction de dépendances non utilisées.
+## Pull Request Process
 
-## Flux de travail
+1. Create a feature branch: `git checkout -b feat/my-feature`
+2. Make changes with tests
+3. Ensure CI passes: `npm run ci`
+4. Update documentation if needed
+5. Submit PR with clear description
+6. Wait for review (48h response time)
 
-1. Créez une branche à partir de `main`.
-2. Développez vos changements localement.
-3. Vérifiez `typecheck` et `lint`.
-4. Ouvrez une Pull Request avec:
-   - Description claire
-   - Captures d’écran si UI
-   - Liste des impacts (sécurité, perf, DX)
+## Testing
 
-## Tests
+```bash
+npm run test              # Run tests
+npm run test:coverage     # With coverage
+npm run test:watch        # Watch mode
+```
 
-- Si vous ajoutez de la logique, fournissez des tests (Vitest/RTL si présent).
-- Objectif: couverture mesurée et seuil minimal en CI (quand configuré).
+Minimum coverage: 80% statements, 70% branches
 
-## Sécurité
+## Code Review Checklist
 
-- Ne commitez aucun secret.
-- Respectez la CSP/headers côté hébergeur (voir SECURITY.md).
-
-## Revue
-
-- La revue se concentre sur: lisibilité, sécurité, performance, cohérence, maintenabilité.
-- Corrections demandées: répondez point par point.
-
-Merci de contribuer !
+- [ ] Tests pass locally and in CI
+- [ ] Coverage meets threshold
+- [ ] No ESLint/TypeScript errors
+- [ ] Documentation updated
+- [ ] Commit messages follow convention
+- [ ] No secrets or sensitive data
